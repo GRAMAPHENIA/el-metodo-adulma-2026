@@ -80,18 +80,6 @@ export const locationCards: LocationCard[] = [
 		],
 	},
 	{
-		id: 'retiro-recoleta',
-		location: 'Retiro-Recoleta',
-		scheduleTitle: 'Horarios',
-		schedules: [
-			{
-				time: 'Lunes de 11.30hs a 12.30hs',
-				venue: 'Asociación de Cultura Inglesa',
-				address: 'Suipacha 1333',
-			},
-		],
-	},
-	{
 		id: 'tigre',
 		location: 'Tigre',
 		scheduleTitle: 'Horarios',
