@@ -19,6 +19,21 @@ const certificationItems = [
 			'araceli-pane',
 			'yanina-r-florentin',
 			'veronica-florentin',
+			'claudia-varela',
+			'rosanna-fontanella',
+			'yamila-seguel',
+			'sol-potenze',
+			'maria-segunda-santamaria',
+			'maria-clara-del-marmol',
+			'maite-deleon',
+		]),
+	},
+	{
+		label: 'Con certificación en El METODO ADULMA® virtual',
+		instructorIds: new Set([
+			'marcos-villareal',
+			'susana-perez',
+			'vanesa-benetto',
 		]),
 	},
 	{
