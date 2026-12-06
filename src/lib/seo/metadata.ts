@@ -26,10 +26,10 @@ export function buildPageMetadata(config: SeoPageConfig): Metadata {
 			images: [
 				{
 					url: siteConfig.defaultOgImage,
-					width: 719,
-					height: 1280,
+					width: 900,
+					height: 1600,
 					type: 'image/jpeg',
-					alt: 'El Método ADULMA®: actividad física y cognitiva para personas mayores',
+					alt: 'El Método ADULMA®: entrenamiento físico, cognitivo y social para personas mayores',
 				},
 			],
 		},

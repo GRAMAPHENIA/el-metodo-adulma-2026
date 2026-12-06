@@ -157,9 +157,9 @@ export const locationCards: LocationCard[] = [
 		scheduleTitle: 'Horarios',
 		schedules: [
 			{
-				time: 'Miércoles de 15.30 a 16.30hs',
-				venue: 'Club Porteros del Este',
-				address: 'Las Dalias entre Amapolas e Ibirapitá, Maldonado',
+				time: 'PROXIMAMENTE EN MONTEVIDEO',
+				venue: '',
+				address: '',
 			},
 		],
 	},
