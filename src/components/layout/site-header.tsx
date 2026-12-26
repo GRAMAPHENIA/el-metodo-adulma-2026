@@ -1,34 +1,19 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { BsFacebook, BsInstagram } from 'react-icons/bs';
 
+import { BrandLink } from '@/src/components/layout/brand-link';
 import { MobileMenu } from '@/src/components/layout/mobile-menu';
 import { Container } from '@/src/components/ui/container';
 import { navItems, socialLinks } from '@/src/lib/seo/site-config';
 
+const socialClassName =
+	'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-[1.35rem] text-brand-accent transition hover:bg-brand-primary/20 lg:text-base lg:text-brand-ink lg:hover:text-brand-accent';
+
 export function SiteHeader() {
 	return (
 		<header className='sticky top-0 z-40 border-b border-brand-ink/10 bg-surface-base'>
-			<Container className='flex min-h-[4.75rem] items-center justify-between gap-4'>
-				<Link
-					href='/'
-					className='inline-flex items-center gap-3'
-					aria-label='Ir a inicio'
-				>
-					<Image
-						src='/logo-navbar.webp'
-						alt='Logo de El Método Adulma'
-						width={1535}
-						height={1024}
-						className='h-12 w-auto rounded-2xl'
-						priority
-					/>
-					<span className='hidden sm:block'>
-						<span className='block font-serif text-xl leading-none text-brand-ink'>
-							El Método Adulma
-						</span>
-					</span>
-				</Link>
+			<Container className='flex min-h-[4.75rem] items-center justify-between gap-2 sm:gap-4'>
+				<BrandLink priority />
 
 				<nav className='hidden lg:block' aria-label='Navegación principal'>
 					<ul className='flex items-center gap-1'>
@@ -46,25 +31,27 @@ export function SiteHeader() {
 					</ul>
 				</nav>
 
-				<div className='flex items-center gap-2'>
-					<a
-						href={socialLinks.instagram}
-						target='_blank'
-						rel='noreferrer noopener'
+				<div className='-mr-2.5 flex shrink-0 items-center lg:mr-0'>
+					<div className='flex items-center lg:gap-2'>
+						<a
+							href={socialLinks.instagram}
+							target='_blank'
+							rel='noreferrer noopener'
 							aria-label='Instagram de El Método Adulma'
-						className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-surface-base text-base text-brand-ink transition hover:bg-brand-primary/20 hover:text-brand-accent'
-					>
-						<BsInstagram aria-hidden='true' />
-					</a>
-					<a
-						href={socialLinks.facebook}
-						target='_blank'
-						rel='noreferrer noopener'
+							className={socialClassName}
+						>
+							<BsInstagram aria-hidden='true' />
+						</a>
+						<a
+							href={socialLinks.facebook}
+							target='_blank'
+							rel='noreferrer noopener'
 							aria-label='Facebook de El Método Adulma'
-						className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-surface-base text-base text-brand-ink transition hover:bg-brand-primary/20 hover:text-brand-accent'
-					>
-						<BsFacebook aria-hidden='true' />
-					</a>
+							className={socialClassName}
+						>
+							<BsFacebook aria-hidden='true' />
+						</a>
+					</div>
 					<MobileMenu items={navItems} />
 				</div>
 			</Container>

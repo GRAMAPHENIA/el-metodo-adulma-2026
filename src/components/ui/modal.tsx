@@ -16,6 +16,7 @@ type ModalProps = {
 	panelClassName?: string;
 	hideTitle?: boolean;
 	hideCloseButton?: boolean;
+	initialFocusRef?: React.RefObject<HTMLElement | null>;
 };
 
 export function Modal({
@@ -27,6 +28,7 @@ export function Modal({
 	panelClassName,
 	hideTitle = false,
 	hideCloseButton = false,
+	initialFocusRef,
 }: ModalProps) {
 	const panelRef = useRef<HTMLDivElement>(null);
 	const closeRef = useRef<HTMLButtonElement>(null);
@@ -36,7 +38,7 @@ export function Modal({
 		const previousFocus = document.activeElement as HTMLElement | null;
 		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
-		if (!hideCloseButton) closeRef.current?.focus();
+		(initialFocusRef ?? closeRef).current?.focus();
 
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') {
@@ -68,7 +70,7 @@ export function Modal({
 			window.removeEventListener('keydown', onKeyDown);
 			previousFocus?.focus();
 		};
-	}, [hideCloseButton, isOpen, onClose]);
+	}, [initialFocusRef, isOpen, onClose]);
 
 	if (!isOpen) return null;
 	if (typeof window === 'undefined') return null;

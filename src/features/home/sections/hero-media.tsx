@@ -12,35 +12,37 @@ export function HeroMedia({ videoSrc, poster, className }: HeroMediaProps) {
 	return (
 		<div
 			className={cn(
-				'relative h-[clamp(18rem,45vw,33rem)] w-full overflow-hidden rounded-3xl bg-brand-accent/24',
+				'relative h-full md:h-[clamp(18rem,45vw,33rem)] w-full overflow-hidden rounded-3xl bg-brand-surface',
 				className,
 			)}
 		>
-			<Image
-				src={poster}
-				alt=''
-				fill
-				priority
-				fetchPriority='high'
-				sizes='100vw'
-				aria-hidden='true'
-				className='absolute inset-0 h-full w-full object-cover object-center'
-			/>
-			<video
-				className='absolute inset-0 h-full w-full object-cover object-center'
-				autoPlay
-				muted
-				loop
-				playsInline
-				preload='none'
-				aria-hidden='true'
-			>
-				<source
-					media='(min-width: 1024px)'
-					src={videoSrc}
-					type='video/mp4'
+			<div className='absolute inset-0 [mask-image:linear-gradient(to_bottom_right,black_20%,transparent_49%)]'>
+				<Image
+					src={poster}
+					alt=''
+					fill
+					priority
+					fetchPriority='high'
+					sizes='100vw'
+					aria-hidden='true'
+					className='absolute inset-0 h-full w-full scale-[1.03] object-cover object-center blur-[2px]'
 				/>
-			</video>
+				<video
+					className='absolute inset-0 h-full w-full scale-[1.03] object-cover object-center blur-[2px]'
+					autoPlay
+					muted
+					loop
+					playsInline
+					preload='none'
+					aria-hidden='true'
+				>
+					<source
+						media='(min-width: 1024px)'
+						src={videoSrc}
+						type='video/mp4'
+					/>
+				</video>
+			</div>
 			<div
 				className='absolute inset-0 bg-surface-base/40'
 				aria-hidden='true'

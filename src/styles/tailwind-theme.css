@@ -11,6 +11,44 @@
 	animation: reveal-soft var(--duration-slow) var(--ease-standard) both;
 }
 
+/* Apertura y cierre del menú mobile */
+::view-transition {
+	pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 320ms;
+	animation-timing-function: ease-in-out;
+}
+
+/* En celulares el menú ocupa toda la pantalla: sale una vista y entra la otra */
+@media (max-width: 639px) {
+	::view-transition {
+		background: rgb(var(--color-surface-base));
+	}
+
+	::view-transition-old(root) {
+		animation: menu-fade-out 150ms ease-in both;
+	}
+
+	::view-transition-new(root) {
+		animation: menu-fade-in 260ms 110ms ease-out both;
+	}
+}
+
+@keyframes menu-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes menu-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
 @keyframes reveal-soft {
 	from {
 		opacity: 0;
