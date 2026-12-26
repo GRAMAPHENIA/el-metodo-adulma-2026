@@ -72,8 +72,8 @@ export const instructorToolsContent = {
 			image: {
 				src: '/productos/remeras-coach.webp',
 				alt: 'Remeras para instructores, modelo coach',
-				width: 2468,
-				height: 1868,
+				width: 1600,
+				height: 1211,
 				className: 'max-h-[10rem] max-w-[15rem]',
 			},
 		},

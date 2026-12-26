@@ -212,6 +212,18 @@ export const locationCards: LocationCard[] = [
 			},
 		],
 	},
+	{
+		id: 'chile',
+		location: 'Chile',
+		scheduleTitle: 'Horarios',
+		schedules: [
+			{
+				time: 'PROXIMAMENTE EN LA SERENA',
+				venue: '',
+				address: '',
+			},
+		],
+	},
 	// {
 	// 	id: 'flores-espanola',
 	// 	location: 'Flores',
